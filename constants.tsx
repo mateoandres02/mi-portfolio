@@ -53,7 +53,7 @@ export const PROJECTS: Project[] = [
     description: "Sistema de gestión para centros de salud, con funcionalidades completas para pacientes, turnos, empleados, cobros y mas.",
     technologies: ["React", "Express", "Node.js", "MySQL", "Vite", "Vercel", "Drizzle", "Turso", "Bootstrap"],
     imageUrl: "/vitaly-demo.jpeg",
-    link: "#"
+    link: "https://vitalyweb.vercel.app/"
   },
   {
     id: 3,
