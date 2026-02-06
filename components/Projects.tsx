@@ -9,7 +9,7 @@ const Projects: React.FC = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Proyectos Recientes</h2>
           <p className="text-slate-400 max-w-2xl mx-auto">
-            Una selección de mis últimos trabajos, desde aplicaciones web completas hasta experimentos de diseño.
+            Una selección de mis últimos trabajos, desde páginas web hasta aplicaciones completas.
           </p>
         </div>
 
@@ -47,6 +47,7 @@ const Projects: React.FC = () => {
                 
                 <a 
                   href={project.link}
+                  target="_blank"
                   className="inline-flex items-center justify-center w-full px-4 py-2 bg-slate-700 hover:bg-cyan-600 text-white text-sm font-medium rounded-lg transition-colors duration-300"
                 >
                   Ver Proyecto <ExternalLink size={16} className="ml-2" />

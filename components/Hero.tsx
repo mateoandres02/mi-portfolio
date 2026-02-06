@@ -1,7 +1,38 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowRight, Download } from 'lucide-react';
+import '../styles/Hero.css';
 
 const Hero: React.FC = () => {
+  const [displayedText, setDisplayedText] = useState('');
+  const fullText = 'Hola, soy Mateo Andres';
+  const typingSpeed = 100; // Velocidad en milisegundos
+
+  useEffect(() => {
+    let currentIndex = 0;
+    const interval = setInterval(() => {
+      if (currentIndex < fullText.length) {
+        setDisplayedText(fullText.substring(0, currentIndex + 1));
+        currentIndex++;
+      } else {
+        clearInterval(interval);
+      }
+    }, typingSpeed);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Separar el texto para aplicar el gradiente solo a "Mateo Andres"
+  const getDisplayedParts = () => {
+    const prefix = 'Hola, soy ';
+    if (displayedText.startsWith(prefix)) {
+      const namePart = displayedText.substring(prefix.length);
+      return { prefix, namePart };
+    }
+    return { prefix: displayedText, namePart: '' };
+  };
+
+  const { prefix, namePart } = getDisplayedParts();
+
   return (
     <section id="inicio" className="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
       {/* Background decorations */}
@@ -14,18 +45,36 @@ const Hero: React.FC = () => {
         </div>
         
         <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight">
-          Hola, soy <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">Mateo Andres</span>
+          {prefix}
+          {namePart && (
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">
+              {namePart}
+              <span 
+                className="inline-block w-0.5 h-[1em] bg-gradient-to-r from-cyan-400 to-blue-600 ml-1 align-middle"
+                style={{
+                  animation: 'blink 1s step-end infinite'
+                }}
+              ></span>
+            </span>
+          )}
+          {!namePart && (
+            <span 
+              className="inline-block w-0.5 h-[1em] bg-white ml-1 align-middle"
+              style={{
+                animation: 'blink 1s step-end infinite'
+              }}
+            ></span>
+          )}
         </h1>
         
         <h2 className="text-2xl md:text-3xl text-slate-300 font-light mb-8">
-          Analista en Sistemas & Desarrollador Web
+          Analista en Sistemas y Desarrollador Web
         </h2>
         
         <div className="max-w-3xl mx-auto mb-10">
           <p className="text-lg md:text-xl text-slate-400 leading-relaxed">
-            Actualmente estudiando Ingeniería en Sistemas. Me especializo en crear soluciones digitales robustas, 
-            eficientes y atractivas. Mi pasión es transformar ideas complejas en interfaces de usuario intuitivas 
-            utilizando las tecnologías más modernas del mercado.
+          ¿Tienes una idea compleja? Me especializo en transformarla en una realidad digital. Como estudiante de Ingeniería en Sistemas en la UTN,
+           combino bases técnicas sólidas con diseño eficiente para construir tu aplicación o web desde cero.
           </p>
         </div>
         
@@ -38,7 +87,8 @@ const Hero: React.FC = () => {
             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </a>
           <a 
-            href="#" 
+            href="/Currículum Mateo Andrés.pdf"
+            download="Currículum Mateo Andrés.pdf"
             className="inline-flex items-center justify-center px-8 py-3 text-base font-bold text-slate-200 transition-all duration-200 bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 focus:ring-offset-slate-900"
           >
             Descargar CV

@@ -1,9 +1,11 @@
 import { LucideIcon } from "lucide-react";
+import { IconType } from "react-icons";
 
 export interface Skill {
   name: string;
-  icon: LucideIcon;
+  icon: LucideIcon | IconType;
   color: string;
+  descripcion: string;
 }
 
 export interface Project {
