@@ -1,16 +1,9 @@
 import { 
-  Code2, 
   Database, 
   Globe, 
-  Layout, 
-  Server, 
-  Smartphone, 
-  Terminal, 
   Cpu,
   Github,
   Linkedin,
-  Instagram,
-  MessageCircle,
   NotepadText,
   BookOpenCheck,
 } from "lucide-react";
@@ -45,6 +38,7 @@ export const PROJECTS: Project[] = [
     description: "Landing page para el Centro Integral de Salud BoaVida, con diseño responsivo y funcionalidad para contactar con el centro.",
     technologies: ["React", "TypeScript", "Tailwind", "Vite", "Vercel"],
     imageUrl: "/image.png",
+    demoType: "external",
     link: "https://boavidaweb.vercel.app/",
   },
   {
@@ -53,7 +47,8 @@ export const PROJECTS: Project[] = [
     description: "Sistema de gestión para centros de salud, con funcionalidades completas para pacientes, turnos, empleados, cobros y mas.",
     technologies: ["React", "Express", "Node.js", "MySQL", "Vite", "Vercel", "Drizzle", "Turso", "Bootstrap"],
     imageUrl: "/vitaly-demo.jpeg",
-    link: "https://vitalyweb.vercel.app/"
+    demoType: "video",
+    videoUrl: "https://res.cloudinary.com/dtrehgd6b/video/upload/v1770658247/demo-vitaly_yeuunm.mp4",
   },
   {
     id: 3,
@@ -61,7 +56,8 @@ export const PROJECTS: Project[] = [
     description: "Sistema de gestión para barberías, con funcionalidades completas para clientes, empleados, cobros, productos, servicios, etc.",
     technologies: ["Javascript", "Node.js", "Bootstrap", "Vite", "Vercel", "MySQL", "Turso", "Drizzle"],
     imageUrl: "/barberia.jpeg",
-    link: "https://peluqueria-invasion.vercel.app/"
+    demoType: "external",
+    link: "https://peluqueria-invasion.vercel.app/",
   }
 ];
 

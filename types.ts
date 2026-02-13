@@ -8,13 +8,17 @@ export interface Skill {
   descripcion: string;
 }
 
+export type ProjectType = "external" | "video";
+
 export interface Project {
   id: number;
   title: string;
   description: string;
   technologies: string[];
   imageUrl: string;
-  link: string;
+  link?: string;
+  videoUrl?: string;
+  demoType: ProjectType;
 }
 
 export interface SocialLink {
